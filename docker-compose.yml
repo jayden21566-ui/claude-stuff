@@ -1,0 +1,43 @@
+version: '3.9'
+
+services:
+  # Main app
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      MARKET_DATA_PROVIDER: simulated
+      BROKER: simulated
+      DATA_DIR: /data
+      # Uncomment to use PostgreSQL:
+      # DATABASE_URL: postgresql://trader:password@postgres:5432/trading
+    volumes:
+      - trader-data:/data
+    depends_on:
+      - postgres
+    # Uncomment to use PostgreSQL:
+    # environment:
+    #   DATABASE_URL: postgresql://trader:password@postgres:5432/trading
+
+  # Optional PostgreSQL database for production
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: trading
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trader"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  trader-data:
+  postgres-data:
