@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Design tokens — dark-first trading theme.
+   Series/status colors validated (CVD + contrast) on the dark surface. */
+:root {
+  --bg: #0d0d0d;
+  --surface: #1a1a19;
+  --surface-2: #232322;
+  --ink: #ffffff;
+  --ink-2: #c3c2b7;
+  --muted: #898781;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --grid: #2c2c2a;
+  --up: #0ca30c;
+  --down: #d03b3b;
+  --warn: #fab219;
+  --accent: #3987e5;    /* series 1: price/equity line */
+  --series-2: #c98500;  /* VWAP overlay */
+  --series-3: #9085e9;  /* EMA overlay */
+  --series-4: #199e70;  /* secondary series */
+}
+
+:root[data-theme="light"] {
+  --bg: #f9f9f7;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --hairline: rgba(11, 11, 11, 0.1);
+  --grid: #e1e0d9;
+  --up: #006300;
+  --down: #d03b3b;
+  --warn: #b97a00;
+  --accent: #2a78d6;
+  --series-2: #eda100;
+  --series-3: #4a3aa7;
+  --series-4: #1baf7a;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--grid);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes slide-in {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-in {
+  animation: slide-in 180ms ease-out;
+}

@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# runtime data (file store, journals, notifications)
+data/
+
+# env
+.env
+.env.local
+.env*.local
+
+# misc
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
